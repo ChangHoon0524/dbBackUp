@@ -20,5 +20,5 @@ INSERT INTO TBL_USER(USER_NUMBER, USER_ID, USER_PW, USER_NAME, USER_AGE, USER_BI
 VALUES(SEQ_USER.NEXTVAL, 'test', '1234', '유리', 5, to_date('2026-01-10', 'yyyy-mm-dd'));
 
 SELECT * FROM tbl_user;
-
-SELECT user_number FROM tbl_user WHERE USER_ID  = 'test';
+DELETE tbl_user WHERE user_number = 4; 
+SELECT user_number FROM tbl_user WHERE USER_ID  = 'test' AND user_pw = '1234';

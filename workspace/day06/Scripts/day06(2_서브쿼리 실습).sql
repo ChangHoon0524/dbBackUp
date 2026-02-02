@@ -63,8 +63,11 @@ SELECT * FROM TBL_BOOKS B WHERE
 (SELECT COUNT(*) FROM TBL_RENTAL tr2 WHERE TR2.BOOKS_ID = B.BOOKS_ID ) 
 > ANY(SELECT COUNT(*) FROM TBL_RENTAL tr GROUP BY TR.BOOKS_ID );
 
-SELECT * FROM tbl_rental tr  WHERE tr.MEM_ID IN 
-(SELECT r.mem_id FROM tbl_rental r GROUP BY r.MEM_ID HAVING count(*) > 1);
+SELECT tr.books_id, count(*) FROM TBL_RENTAL tr GROUP BY tr.books_id;
+
+SELECT * FROM tbl_rental tr  WHERE tr.BOOKS_ID  IN 
+(SELECT r.books_id FROM tbl_rental r GROUP BY r.books_id HAVING count(*) > 1);
+
 -- 9) 가장 인기 많은 책 정보 조회
 SELECT *
 FROM (SELECT B.*, (SELECT COUNT(*) FROM TBL_RENTAL tr WHERE B.BOOKS_ID  = TR.BOOKS_ID ) 
